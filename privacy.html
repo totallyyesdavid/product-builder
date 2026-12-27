@@ -1,12 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMN2XVFP"></script>
+<meta charset="utf-8">
+<!-- Cookies stay off in the EEA, UK and Switzerland until the visitor agrees. Must run before Tag Manager. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'],
+    wait_for_update: 500
+  });
 </script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TMN2XVFP');</script>
+<!-- End Google Tag Manager -->
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -14,7 +29,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zzfgmnp4ly");
 </script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy for the moon calendar</title>
 <meta name="description" content="What information the moon calendar and the services it uses collect, including advertising cookies, and the choices you have.">
@@ -45,6 +59,7 @@
   <p>This site uses Google Tag Manager and Google Analytics to see how it's used. Analytics sets cookies and records things like the pages you open, links you click, how far you scroll, whether you use a form, your type of device and your approximate location. If you open a day from the full moon list, that date is part of the page address it records.</p>
   <p>If you type contact details such as an email address into a form, Google's tag may also send Google a scrambled (hashed) copy of them. To opt out of Analytics on every site, install <a href="https://tools.google.com/dlpage/gaoptout">Google's browser add-on</a>.</p>
   <p>It also uses Microsoft Clarity, which records how visitors move around the site: clicks, scrolling, mouse movement and what the page looked like. These recordings and heatmaps show where pages are confusing or broken. Clarity sets its own cookies, and Microsoft handles the data under its <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a>.</p>
+  <p>In the European Economic Area, the UK and Switzerland, Analytics and Clarity cookies stay off unless you agree to them. Without your agreement, both still receive basic information about the visit, but without using cookies.</p>
   <h2>Advertising</h2>
   <p>This site uses Google AdSense to show ads. AdSense uses cookies, which are small files stored in your browser.</p>
   <ul>
@@ -73,5 +88,6 @@
     <a href="/privacy" aria-current="page">Privacy policy</a>
   </nav>
 </footer>
+<script src="/consent.js"></script>
 </body>
 </html>
