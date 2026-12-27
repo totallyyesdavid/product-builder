@@ -261,8 +261,10 @@ function showYear(year) {
     }
     lastMonth = date.getMonth();
     button.onclick = () => {
-      select(date, true);
-      $("top").scrollIntoView();
+      select(date);
+      $("days").children[date.getDate() - 1].focus({ preventScroll: true });
+      // Instant: a smooth scroll stalls while the large moon is being redrawn.
+      $("top").scrollIntoView({ behavior: "instant" });
     };
     const item = document.createElement("li");
     item.append(button);

@@ -230,7 +230,10 @@ form button:disabled { opacity: .6; cursor: default; }
 #about h3 + p { margin-top: .25rem; }
 
 @media (max-width: 1000px) { #phase-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { #phase-list { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  #phase-list { grid-template-columns: minmax(0, 1fr); }
+  nav { gap: 0 .875rem; font-size: .875rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
