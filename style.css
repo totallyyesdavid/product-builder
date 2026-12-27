@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+  --ground: #10212c;
+  --raised: #1b3240;
+  --line: #2b4553;
+  --text: #edf1ee;
+  --muted: #a3b7bd;
+  --dusk: #f2bd87;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--text);
+  font: 1rem/1.5 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(460px, 40%);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* The sky just after sunset: the last warm light sits on the horizon. */
+.sky {
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: linear-gradient(#0d1f30 0%, #17374c 45%, #3b6272 74%, #8d8e86 90%, #d3a27c 100%);
+}
+
+#moon {
+  display: block;
+  width: min(100%, 70vh, 620px);
+  height: auto;
+  filter: drop-shadow(0 0 36px rgb(255 240 214 / .28));
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 2rem clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+p, h1, h2, dl, dd { margin: 0; }
+
+#date { color: var(--dusk); }
+
+h1 {
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+}
+
+#lit { margin-top: .5rem; color: var(--muted); }
+
+dl {
+  display: flex;
+  gap: 2.5rem;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--line);
+}
+
+dt { color: var(--muted); font-size: .875rem; }
+dd { font-weight: 500; }
+
+.bar { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+
+h2 { flex: 1; font-size: 1.25rem; font-weight: 500; }
+
+button { color: inherit; font: inherit; cursor: pointer; }
+
+.bar button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 .75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+}
+
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+
+#week { margin-bottom: .25rem; color: var(--muted); font-size: .8125rem; text-align: center; }
+
+/* Always room for six weeks, so changing month never shifts the page. */
+#days { grid-template-rows: repeat(6, 3.75rem); }
+
+#days button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: .8125rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#days canvas { width: 28px; height: 28px; }
+#days [aria-current] { color: var(--dusk); font-weight: 700; }
+#days [aria-pressed="true"] { background: var(--raised); box-shadow: inset 0 0 0 1.5px var(--dusk); }
+
+@media (hover: hover) {
+  button:hover { background: var(--raised) !important; }
+}
+
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.note { margin-top: .75rem; color: var(--muted); font-size: .8125rem; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .sky { padding: 1.75rem; }
+  #moon { width: min(64vw, 340px); }
+  .info { justify-content: flex-start; margin-inline: auto; padding-block: 1.5rem; }
+}
