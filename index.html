@@ -34,6 +34,17 @@
     <p class="note">Each moon is drawn for 9 pm your time, as seen from the northern hemisphere.</p>
   </section>
 </main>
+<footer>
+  <form id="contact" action="https://formspree.io/f/xgayrrgw" method="POST">
+    <h2>Send a message</h2>
+    <label for="email">Your email</label>
+    <input id="email" name="email" type="email" autocomplete="email" required>
+    <label for="message">Message</label>
+    <textarea id="message" name="message" rows="5" required></textarea>
+    <button type="submit">Send message</button>
+    <p id="sent" role="status"></p>
+  </form>
+</footer>
 <script src="script.js"></script>
 </body>
 </html>
