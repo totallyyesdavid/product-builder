@@ -1,52 +1,4 @@
-const $ = (id) => document.getElementById(id);
-const DAY = 864e5;
-const RAD = Math.PI / 180;
-const DEG_PER_DAY = 360 / 29.530588853;
-const mod = (n, m) => ((n % m) + m) % m;
-const sin = (deg) => Math.sin(deg * RAD);
-const fmt = (options) => new Intl.DateTimeFormat("en", options);
-
-/* ---------- Astronomy ---------- */
-
-// Moon's angle ahead of the sun: 0 new, 90 first quarter, 180 full, 270 last quarter.
-// Main periodic terms from Meeus, "Astronomical Algorithms".
-function elongation(time) {
-  const T = (time / DAY + 2440587.5 - 2451545) / 36525;
-  const D = 297.8501921 + 445267.1114034 * T;
-  const M = 357.5291092 + 35999.0502909 * T;
-  const N = 134.9633964 + 477198.8675055 * T;
-  const F = 93.272095 + 483202.0175233 * T;
-  const moon = 6.289 * sin(N) + 1.274 * sin(2 * D - N) + 0.658 * sin(2 * D)
-    + 0.214 * sin(2 * N) - 0.185 * sin(M) - 0.114 * sin(2 * F)
-    + 0.059 * sin(2 * D - 2 * N) + 0.057 * sin(2 * D - M - N)
-    + 0.053 * sin(2 * D + N) + 0.046 * sin(2 * D - M)
-    - 0.041 * sin(M - N) - 0.035 * sin(D) - 0.03 * sin(M + N);
-  const sun = 1.915 * sin(M) + 0.02 * sin(2 * M);
-  return mod(D + moon - sun, 360);
-}
-
-const nightOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21);
-const midnight = (d, add = 0) => +new Date(d.getFullYear(), d.getMonth(), d.getDate() + add);
-const litFraction = (e) => (1 - Math.cos(e * RAD)) / 2;
-
-function nextPhase(target, from) {
-  let t = from + mod(target - elongation(from), 360) / DEG_PER_DAY * DAY;
-  for (let i = 0; i < 6; i++) {
-    t += (mod(target - elongation(t) + 180, 360) - 180) / DEG_PER_DAY * DAY;
-  }
-  // Near a boundary the estimate can settle on the phase just before `from`.
-  return t < from ? nextPhase(target, from + 5 * DAY) : t;
-}
-
-// A day takes a principal phase's name when that exact moment falls within it.
-function phaseName(date) {
-  const start = elongation(midnight(date));
-  const span = mod(elongation(midnight(date, 1)) - start, 360);
-  const exact = [[0, "New moon"], [90, "First quarter"], [180, "Full moon"], [270, "Last quarter"]]
-    .find(([angle]) => mod(angle - start, 360) < span);
-  if (exact) return exact[1];
-  return ["Waxing crescent", "Waxing gibbous", "Waning gibbous", "Waning crescent"][Math.floor(start / 90)];
-}
+// The calendar page. Needs moon.js.
 
 /* ---------- Large moon ---------- */
 
@@ -184,26 +136,14 @@ function turnMoon(to) {
 
 /* ---------- Calendar ---------- */
 
-function smallMoon(e) {
-  const c = document.createElement("canvas");
-  c.width = c.height = 84;
-  const g = c.getContext("2d");
-  g.translate(42, 42);
-  g.fillStyle = "#2f4b5a";
-  g.beginPath();
-  g.arc(0, 0, 38, 0, 2 * Math.PI);
-  g.fill();
-  if (e > 180) g.scale(-1, 1);
-  const k = Math.cos(e * RAD);
-  g.fillStyle = "#f3ead8";
-  g.beginPath();
-  g.arc(0, 0, 38, -Math.PI / 2, Math.PI / 2);
-  g.ellipse(0, 0, 38 * Math.abs(k), 38, 0, Math.PI / 2, -Math.PI / 2, k > 0);
-  g.fill();
-  return c;
+// The full moon list links here with a day, as in /?date=2026-05-31.
+function startDay() {
+  const [, y, m, d] = /[?&]date=(\d{4})-(\d\d)-(\d\d)(?:&|$)/.exec(location.search) || [];
+  const date = new Date(y, m - 1, d);
+  return date.getMonth() === m - 1 ? date : new Date();
 }
 
-let selected = nightOf(new Date());
+let selected = nightOf(startDay());
 let view = new Date(selected.getFullYear(), selected.getMonth(), 1);
 const sameDay = (a, b) => a.toDateString() === b.toDateString();
 
@@ -239,39 +179,6 @@ function showMonth() {
     button.onclick = () => select(date, true);
     return button;
   }));
-  if ($("year").textContent !== String(year)) showYear(year);
-}
-
-function showYear(year) {
-  const day = fmt({ weekday: "short", month: "long", day: "numeric" });
-  const clock = fmt({ hour: "numeric", minute: "2-digit" });
-  const items = [];
-  let lastMonth = -1;
-  for (let t = nextPhase(180, +new Date(year, 0, 1)); new Date(t).getFullYear() === year; t = nextPhase(180, t + DAY)) {
-    const date = new Date(t);
-    const button = document.createElement("button");
-    const time = document.createElement("span");
-    button.type = "button";
-    time.textContent = clock.format(date);
-    button.append(day.format(date), " ", time);
-    if (date.getMonth() === lastMonth) {
-      const blue = document.createElement("small");
-      blue.textContent = "Blue moon, second this month";
-      button.append(" ", blue);
-    }
-    lastMonth = date.getMonth();
-    button.onclick = () => {
-      select(date);
-      $("days").children[date.getDate() - 1].focus({ preventScroll: true });
-      // Instant: a smooth scroll stalls while the large moon is being redrawn.
-      $("top").scrollIntoView({ behavior: "instant" });
-    };
-    const item = document.createElement("li");
-    item.append(button);
-    items.push(item);
-  }
-  $("year").textContent = year;
-  $("year-list").replaceChildren(...items);
 }
 
 function select(date, focus) {
@@ -303,31 +210,5 @@ $("week").append(...["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((name)
   cell.textContent = name;
   return cell;
 }));
-document.querySelectorAll("[data-angle]").forEach((icon) => icon.append(smallMoon(+icon.dataset.angle)));
 showMonth();
 showDay();
-
-/* ---------- Contact form ---------- */
-
-// Without JavaScript the form still posts to Formspree and shows its thank-you page.
-$("contact").onsubmit = async (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector("button");
-  button.disabled = true;
-  $("sent").textContent = "Sending…";
-  try {
-    const reply = await fetch(form.action, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
-    });
-    if (!reply.ok) throw new Error(`Formspree replied ${reply.status}`);
-    form.reset();
-    $("sent").textContent = "Message sent. Thank you!";
-  } catch {
-    $("sent").textContent = "Your message wasn't sent. Please try again.";
-  } finally {
-    button.disabled = false;
-  }
-};
