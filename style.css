@@ -17,11 +17,28 @@ body {
   font: 1rem/1.5 "Avenir Next", Avenir, "Segoe UI", "Noto Sans", system-ui, sans-serif;
 }
 
-main {
+html { scroll-behavior: smooth; }
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  min-height: 3.5rem;
+  padding: .25rem clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+header a { display: inline-block; padding: .5rem 0; color: var(--text); text-decoration: none; }
+header a:hover { text-decoration: underline; text-underline-offset: .25em; }
+header .name { font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.75rem, 3vw, 1.5rem); }
+
+.calendar {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(460px, 40%);
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - 3.5rem);
+  min-height: calc(100dvh - 3.5rem);
 }
 
 /* The sky just after sunset: the last warm light sits on the horizon. */
@@ -48,7 +65,7 @@ main {
   padding: 2rem clamp(1.25rem, 3.5vw, 3.5rem);
 }
 
-p, h1, h2, dl, dd { margin: 0; }
+p, h1, h2, h3, dl, dd { margin: 0; }
 
 #date { color: var(--dusk); }
 
@@ -75,7 +92,7 @@ dd { font-weight: 500; }
 
 .bar { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
 
-h2 { flex: 1; font-size: 1.25rem; font-weight: 500; }
+.bar h2 { flex: 1; font-size: 1.25rem; font-weight: 500; }
 
 button { color: inherit; font: inherit; cursor: pointer; }
 
@@ -123,7 +140,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
 .note { margin-top: .75rem; color: var(--muted); font-size: .8125rem; }
 
 @media (max-width: 900px) {
-  main { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .calendar { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
   .sky { padding: 1.75rem; }
   #moon { width: min(64vw, 340px); }
   .info { justify-content: flex-start; margin-inline: auto; padding-block: 1.5rem; }
@@ -131,11 +148,7 @@ button { color: inherit; font: inherit; cursor: pointer; }
 
 /* ---------- Contact form ---------- */
 
-footer { padding: 3.5rem 1.25rem; border-top: 1px solid var(--line); }
-
-form { display: grid; max-width: 640px; margin-inline: auto; }
-
-footer h2 { font-size: 1.5rem; }
+form { display: grid; align-content: start; }
 
 label { margin: 1rem 0 .375rem; color: var(--muted); font-size: .875rem; }
 
@@ -169,15 +182,56 @@ form button:disabled { opacity: .6; cursor: default; }
 
 /* ---------- Comments ---------- */
 
-.comments {
-  max-width: 640px;
-  margin: 3.5rem auto 0;
-  padding-top: 3rem;
-  border-top: 1px solid var(--line);
-}
-
-.comments h2 { margin-bottom: 1.25rem; }
-.comments a { color: var(--dusk); }
+#disqus_thread { max-width: 720px; margin-top: 1.25rem; }
 
 /* Browsers paint an embed solid white when its colour scheme differs from the page's. */
 #disqus_thread { color-scheme: light; }
+
+/* ---------- Reading sections ---------- */
+
+.band {
+  padding: 4rem max(1.25rem, (100% - 1120px) / 2);
+  border-top: 1px solid var(--line);
+}
+
+.band h2 { font-size: 1.75rem; font-weight: 500; line-height: 1.2; letter-spacing: -.01em; }
+.band h3 { font-size: 1.0625rem; font-weight: 600; }
+.band a { color: var(--dusk); }
+.lead { max-width: 62ch; margin-top: .5rem; color: var(--muted); }
+
+.band ol, .band ul { display: grid; margin: 2rem 0 0; padding: 0; list-style: none; }
+
+#year-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 0 2rem; }
+
+#year-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  min-height: 3.75rem;
+  align-content: center;
+  padding: .5rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+#year-list span { color: var(--muted); }
+#year-list small { grid-column: 1 / -1; color: var(--dusk); font-size: .8125rem; }
+
+#phase-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5rem 2rem; }
+#phase-list canvas { display: block; width: 56px; height: 56px; margin-bottom: .875rem; }
+#phase-list p { margin-top: .25rem; color: var(--muted); }
+
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 3.5rem 5rem; }
+#about p { max-width: 62ch; margin-top: 1rem; }
+#about h3 { margin-top: 2rem; }
+#about h3 + p { margin-top: .25rem; }
+
+@media (max-width: 1000px) { #phase-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { #phase-list { grid-template-columns: minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

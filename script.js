@@ -239,6 +239,37 @@ function showMonth() {
     button.onclick = () => select(date, true);
     return button;
   }));
+  if ($("year").textContent !== String(year)) showYear(year);
+}
+
+function showYear(year) {
+  const day = fmt({ weekday: "short", month: "long", day: "numeric" });
+  const clock = fmt({ hour: "numeric", minute: "2-digit" });
+  const items = [];
+  let lastMonth = -1;
+  for (let t = nextPhase(180, +new Date(year, 0, 1)); new Date(t).getFullYear() === year; t = nextPhase(180, t + DAY)) {
+    const date = new Date(t);
+    const button = document.createElement("button");
+    const time = document.createElement("span");
+    button.type = "button";
+    time.textContent = clock.format(date);
+    button.append(day.format(date), " ", time);
+    if (date.getMonth() === lastMonth) {
+      const blue = document.createElement("small");
+      blue.textContent = "Blue moon, second this month";
+      button.append(" ", blue);
+    }
+    lastMonth = date.getMonth();
+    button.onclick = () => {
+      select(date, true);
+      $("top").scrollIntoView();
+    };
+    const item = document.createElement("li");
+    item.append(button);
+    items.push(item);
+  }
+  $("year").textContent = year;
+  $("year-list").replaceChildren(...items);
 }
 
 function select(date, focus) {
@@ -270,6 +301,7 @@ $("week").append(...["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((name)
   cell.textContent = name;
   return cell;
 }));
+document.querySelectorAll("[data-angle]").forEach((icon) => icon.append(smallMoon(+icon.dataset.angle)));
 showMonth();
 showDay();
 
