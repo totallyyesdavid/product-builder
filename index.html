@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moon calendar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="sky">
+    <canvas id="moon" width="640" height="640" role="img"></canvas>
+  </section>
+
+  <section class="info">
+    <div aria-live="polite">
+      <p id="date"></p>
+      <h1 id="phase"></h1>
+      <p id="lit"></p>
+    </div>
+    <dl>
+      <div><dt>Next full moon</dt><dd id="full"></dd></div>
+      <div><dt>Next new moon</dt><dd id="new"></dd></div>
+    </dl>
+
+    <div class="bar">
+      <h2 id="month"></h2>
+      <button id="today">Today</button>
+      <button id="prev" aria-label="Previous month">&larr;</button>
+      <button id="next" aria-label="Next month">&rarr;</button>
+    </div>
+    <div class="grid" id="week" aria-hidden="true"></div>
+    <div class="grid" id="days"></div>
+    <p class="note">Each moon is drawn for 9 pm your time, as seen from the northern hemisphere.</p>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
