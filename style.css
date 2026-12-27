@@ -133,9 +133,9 @@ button { color: inherit; font: inherit; cursor: pointer; }
 
 footer { padding: 3.5rem 1.25rem; border-top: 1px solid var(--line); }
 
-form { display: grid; max-width: 520px; margin-inline: auto; }
+form { display: grid; max-width: 640px; margin-inline: auto; }
 
-form h2 { font-size: 1.5rem; }
+footer h2 { font-size: 1.5rem; }
 
 label { margin: 1rem 0 .375rem; color: var(--muted); font-size: .875rem; }
 
@@ -166,3 +166,18 @@ form button {
 form button:disabled { opacity: .6; cursor: default; }
 
 #sent { min-height: 1.5rem; margin-top: .75rem; }
+
+/* ---------- Comments ---------- */
+
+.comments {
+  max-width: 640px;
+  margin: 3.5rem auto 0;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.comments h2 { margin-bottom: 1.25rem; }
+.comments a { color: var(--dusk); }
+
+/* Browsers paint an embed solid white when its colour scheme differs from the page's. */
+#disqus_thread { color-scheme: light; }
