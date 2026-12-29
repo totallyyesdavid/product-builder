@@ -2,7 +2,8 @@
 
 /* ---------- Large moon ---------- */
 
-const SIZE = 800;
+// Phones show the moon smaller, so they can draw far fewer pixels.
+const SIZE = matchMedia("(max-width: 900px)").matches ? 560 : 800;
 const moon = $("moon");
 moon.width = moon.height = SIZE;
 const ctx = moon.getContext("2d");
@@ -50,7 +51,7 @@ const relief = new Float32Array(SIZE * SIZE);
 const R = SIZE / 2 - 2;
 const toUnit = (px) => (px + 0.5 - SIZE / 2) / R;
 
-(function buildSurface() {
+function buildSurface() {
   for (let py = 0; py < SIZE; py++) {
     for (let px = 0; px < SIZE; px++) {
       const x = toUnit(px), y = -toUnit(py);
@@ -89,7 +90,7 @@ const toUnit = (px) => (px + 0.5 - SIZE / 2) / R;
       }
     }
   }
-})();
+}
 
 function drawMoon(e) {
   const sx = Math.sin(e * RAD), sz = -Math.cos(e * RAD);
@@ -118,7 +119,11 @@ function drawMoon(e) {
 
 let shown = null;
 let frame = 0;
+let target = 0;
+let ready = false;
 function turnMoon(to) {
+  target = to;
+  if (!ready) return;
   cancelAnimationFrame(frame);
   if (shown === null || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     shown = to;
@@ -212,3 +217,10 @@ $("week").append(...["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((name)
 }));
 showMonth();
 showDay();
+
+// Drawing the surface is slow, so let the page and calendar appear first.
+requestAnimationFrame(() => setTimeout(() => {
+  buildSurface();
+  ready = true;
+  turnMoon(target);
+}));

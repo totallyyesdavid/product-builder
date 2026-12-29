@@ -51,10 +51,11 @@ function phaseName(date) {
 
 /* ---------- Small moon icons ---------- */
 
-function smallMoon(e) {
+function smallMoon(e, size = 84) {
   const c = document.createElement("canvas");
-  c.width = c.height = 84;
+  c.width = c.height = size;
   const g = c.getContext("2d");
+  g.scale(size / 84, size / 84);
   g.translate(42, 42);
   g.fillStyle = "#2f4b5a";
   g.beginPath();

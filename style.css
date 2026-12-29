@@ -246,7 +246,25 @@ footer { padding: 1rem clamp(1.25rem, 3.5vw, 3.5rem); border-top: 1px solid var(
 @media (max-width: 1000px) { #phase-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) {
   #phase-list { grid-template-columns: minmax(0, 1fr); }
-  nav { gap: 0 .875rem; font-size: .875rem; }
+  nav { gap: 0 .5rem; font-size: .875rem; }
 }
 
 @media (max-width: 560px) { .names div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Articles ---------- */
+
+figure { max-width: 640px; margin: 1.5rem 0; }
+figure img, #articles img { display: block; width: 100%; height: auto; }
+figcaption { margin-top: .5rem; color: var(--muted); font-size: .875rem; }
+article.prose > h2:first-of-type { margin-top: 2rem; }
+
+#articles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem 2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+#articles a { color: var(--text); text-decoration: none; }
+#articles h2 { margin: .75rem 0 .25rem; font-size: 1.25rem; }
+#articles p { color: var(--muted); }
+
+/* ---------- Animated cycle ---------- */
+
+#cycle-moon canvas { display: block; width: 220px; height: 220px; margin: 1.25rem 0 .75rem; }
+#cycle-day { max-width: 420px; margin: .5rem 0; padding: 0; border: 0; accent-color: var(--dusk); }
+#cycle-play { min-width: 6rem; min-height: 2.75rem; border: 1px solid var(--dusk); border-radius: 8px; background: none; color: var(--dusk); }

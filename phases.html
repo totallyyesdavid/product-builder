@@ -33,6 +33,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <title>Moon phases explained: when each one rises and sets</title>
 <meta name="description" content="What causes the moon's eight phases, when each one rises and sets, and what to look for in the sky.">
 <link rel="canonical" href="https://product-builder-ale.pages.dev/phases">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moon phases explained: when each one rises and sets">
+<meta property="og:description" content="What causes the moon's eight phases, when each one rises and sets, and what to look for in the sky.">
+<meta property="og:url" content="https://product-builder-ale.pages.dev/phases">
+<meta property="og:image" content="https://product-builder-ale.pages.dev/preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#10212c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%232f4b5a'/%3E%3Cpath d='M16 1a15 15 0 0 1 0 30 21 21 0 0 0 0-30' fill='%23f3ead8'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/style.css">
@@ -45,6 +51,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <nav aria-label="Main">
     <a href="/full-moons">Full moons</a>
     <a href="/phases" aria-current="page">Phases</a>
+    <a href="/articles">Articles</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
   </nav>
@@ -54,6 +61,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <h1>Moon phases</h1>
   <p>The sun always lights half of the moon. As the moon travels around Earth, we see that lit half from a changing angle, and the shape we see is the phase. Going from one new moon to the next takes about 29.5 days.</p>
   <p>Earth's shadow is not the cause. It only touches the moon during a lunar eclipse. Those are fairly rare because the moon's path is tilted by about five degrees, so at most full moons it passes above or below the shadow.</p>
+</section>
+
+<section class="band prose" id="cycle">
+  <h2>Watch a full cycle</h2>
+  <p>Press play, or drag the slider, to run through one lunar month as seen from the northern hemisphere.</p>
+  <div id="cycle-moon" aria-hidden="true"></div>
+  <p id="cycle-label"></p>
+  <input id="cycle-day" type="range" min="0" max="29.5" step="0.1" value="0" aria-label="Days since new moon">
+  <p><button type="button" id="cycle-play">Play</button></p>
 </section>
 
 <section class="band">
@@ -152,6 +168,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <a href="/">Calendar</a>
     <a href="/full-moons">Full moons</a>
     <a href="/phases" aria-current="page">Phases</a>
+    <a href="/articles">Articles</a>
     <a href="/about">About</a>
     <a href="/contact">Contact</a>
     <a href="/privacy">Privacy policy</a>
@@ -159,5 +176,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </footer>
 <script src="/consent.js"></script>
 <script src="/moon.js"></script>
+<script src="/cycle.js"></script>
 </body>
 </html>
