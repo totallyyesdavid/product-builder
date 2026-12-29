@@ -11,9 +11,11 @@ function fullMoons(year) {
   // The equinox moves by less than a day, which is close enough to pick the nearest full moon.
   const equinox = Date.UTC(year, 8, 22, 18);
   const harvest = moons.reduce((a, b) => (Math.abs(b - equinox) < Math.abs(a - equinox) ? b : a));
+  // The Hunter's Moon is the one after the Harvest Moon, so it is sometimes in November.
+  const hunter = moons[moons.indexOf(harvest) + 1];
   return moons.map((date, i) => {
     const blue = i > 0 && moons[i - 1].getMonth() === date.getMonth();
-    const name = date === harvest ? "Harvest Moon" : blue ? "Blue Moon" : NAMES[date.getMonth()];
+    const name = date === harvest ? "Harvest Moon" : date === hunter ? "Hunter's Moon" : blue ? "Blue Moon" : NAMES[date.getMonth()];
     return { date, name };
   });
 }
